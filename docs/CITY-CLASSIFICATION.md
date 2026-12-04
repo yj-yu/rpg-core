@@ -1,0 +1,5 @@
+# City building evidence / 도시 건물 분류
+
+Run `python tools/classify_city.py STAGE` after the copied map builder. It joins exact OSM way IDs, records the original height and level tags, parses metres and decimal feet, and separates tag-based heights, level-derived estimates, and illustrative defaults. Unknown or relation-only footprints remain generic instead of matching a nearby building by name. Conflicting exact tags or missing way IDs fail closed. No geometry or terrain is changed. `data/city-classification.json` reports counts; `city_evidence` is retained per building. OSM height tags are not independent survey evidence. Apartment defaults are intentionally conservative placeholders, not measured floors. City kind values require renderer palette support before visual release.
+
+복제 지도 생성 후 실행한다. 정확한 OSM way ID로 건물 분류를 연결하고 높이 태그와 층수 태그 원문을 보존한다. m/ft 단위의 단일 수치만 허용하며 층수 기반 높이와 임시 높이는 실측과 구별한다. 관계 객체나 미확인 건물은 일반 건물로 남기고 이름이나 근접 위치만으로 연결하지 않는다. 기존 지형과 원자료는 수정하지 않는다. `python -m unittest discover -s tests`는 오프라인 검사용이며 실제 시각 검증은 아니다.
