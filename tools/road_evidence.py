@@ -14,7 +14,9 @@ import xml.etree.ElementTree as ET
 TAGS = ("highway", "waterway", "bridge", "tunnel", "layer", "level",
         "width", "lanes", "surface", "sidewalk", "sidewalk:left",
         "sidewalk:right", "oneway", "access", "foot", "bicycle",
-        "motor_vehicle", "service", "covered", "ford", "embankment")
+        "motor_vehicle", "service", "covered", "ford", "embankment", "junction",
+        "lanes:forward", "lanes:backward", "sidewalk:both",
+        "sidewalk:left:width", "sidewalk:right:width", "sidewalk:both:width")
 WATER = {"stream", "river", "canal", "ditch"}
 
 def road_key(kind, name, points):

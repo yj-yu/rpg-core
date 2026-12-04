@@ -1,0 +1,5 @@
+# Road realism / 도로 현실화
+
+Run `python tools/road_evidence.py STAGE` and then `python tools/road_profile.py STAGE`. Preserve all centerlines, way IDs, access tags and original geometry. The road profile keeps explicit width, lane and sidewalk tags separate from class-based visual defaults. A tagged lane count is not a width measurement; lanes-derived widths are estimates. Width and surface provenance are separate. Only explicit marked crossing nodes joined to one at-grade vehicle road are candidates for painted geometry. A generic marked crossing does not establish its exact stripe pattern. Bridge, tunnel and nonzero-layer ways are retained for mapping but not given invented deck geometry. Verify heights, ramps, traffic direction, markings, pedestrian continuity and actual width against permitted independent imagery/records before claiming real-world accuracy. No prohibited Google/Naver/Kakao data extraction.
+
+한국어: 원본 도로 중심선과 OSM 식별자를 보존하고, 폭/차로/보도/노면의 확인값과 시각화 추정값을 분리한다. 명시된 횡단보도 위치만 연결하고 교량 상판이나 터널의 높이를 임의 생성하지 않는다. 실제 거리의 전후 비교 및 보행·운전 검증은 별도로 수행한다.

@@ -9,3 +9,5 @@ Verified by [WORLD staging run 47328604460](https://github.com/yj-yu/world-rpg-t
 2026-12-04: Added independent surrounding DEM ring builder and exact-ID floor evidence/visual profile importer with four fixture tests. Real-map and browser verification pending. No existing world deployment changed by this commit.
 
 Added city_shops.py, public-facing category filters, exact footprint matching, provenance and four offline fixtures. Supports OSM and optional dated SEMAS CSV. No live imagery review or real-data test claimed until staging workflow succeeds.
+
+Added road_profile.py and four offline fixtures: explicit OSM width/lane/sidewalk tags separated from class defaults, exact-node crossing matches, unresolved grade-separated roads. Real dataset and visual tests pending; no measured-width or surveyed-road claim.
