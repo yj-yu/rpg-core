@@ -8,3 +8,7 @@ ETAVERSE의 선택적 공용 기술 저장소입니다. 기존 게임의 필수 
 모듈마다 출처, 라이선스, 의존성, 사용 예제, 호환 버전, 테스트를 기록합니다. 기존 게임을 대규모로 리팩터링하지 않습니다.
 
 An optional, copy-first library of reusable RPG technology. Existing worlds remain independent.
+
+## Road evidence / 도로 근거
+
+[Exact OSM road evidence](docs/ROAD-EVIDENCE.md): optional preservation of road structure and surface tags without invented widths or layers.

@@ -3,3 +3,5 @@
 2026-12-04: DEM-only acquisition and offline fixture tests verified by WORLD stage run 47319067269. Added exact-ID city building classification and explicit unit-safe height provenance, with three new fixture tests; pending staging run verification. See docs/CITY-CLASSIFICATION.md. No existing runtime changed.
 
 Verified by [WORLD staging run 47328604460](https://github.com/yj-yu/world-rpg-template/actions/runs/47328604460): five fixture tests passed; 665 exact OSM way joins out of 668 staged Yongam buildings; no legacy lecture classes after classification. No independent height measurements. All three relation footprints lacking IDs remain generic. Rendering and public deployment not tested. Apartment default (15 m) is illustrative, not a surveyed value.
+
+2026-12-04: Added optional direction-preserving exact-geometry road evidence join and three fixture tests. No geometry changed. Real Yongam coverage and fixture results pending staging. See docs/ROAD-EVIDENCE.md.
