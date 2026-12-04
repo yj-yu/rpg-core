@@ -24,3 +24,11 @@ class RoadProfileTests(unittest.TestCase):
         self.assertEqual(r["marked_unique_crossings"],1);self.assertEqual(d["roadCrossings"][0]["osm_node"],"b")
         self.assertEqual(d["r"][0]["p"],old["p"]);self.assertEqual(d["r"][0]["road_evidence"],old["road_evidence"])
         nodes["b"][1]["crossing:markings"]="no";self.assertFalse(crossings(d,nodes,{"1":["a","b","c"]})[0]["render"])
+
+    def test_directional_counts_and_oneway(self):
+        p=profile(road(**{"lanes:forward":"2","lanes:backward":"3","lanes:both_ways":"1"}))
+        self.assertEqual(p["effective_lanes"],6);self.assertEqual(p["visual_lanes"],6);self.assertEqual(p["shared_lanes"],1)
+        self.assertEqual(p["lane_basis"],"osm-directional-lanes")
+        p=profile(road(oneway="yes"));self.assertEqual(p["visual_lanes"],2);self.assertIsNone(p["effective_lanes"])
+        p=profile(road(lanes="4",**{"lanes:forward":"2","lanes:backward":"3"}));self.assertTrue(p["lane_conflict"])
+        p=profile(road(oneway="-1",**{"lanes:backward":"3"}));self.assertEqual(p["effective_lanes"],3)

@@ -32,11 +32,20 @@ def profile(road):
     structure="tunnel" if road.get("tu") or positive_tag(tags,"tunnel") else "bridge" if positive_tag(tags,"bridge") else "layered" if tags.get("layer") not in (None,"0","+0","-0") else "at-grade-assumed"
     mode="vehicle" if base in DRIVE else "path" if kind in FOOT else "water" if kind=="waterway" else "other"
     lanes=integer(tags.get("lanes")) if mode=="vehicle" else None
-    default=DRIVE.get(base,(0,0));visual_lanes=lanes or (1 if kind.endswith("_link") else default[1])
+    forward=integer(tags.get("lanes:forward")) if mode=="vehicle" else None
+    backward=integer(tags.get("lanes:backward")) if mode=="vehicle" else None
+    shared=integer(tags.get("lanes:both_ways")) if mode=="vehicle" else None
+    one=tags.get("oneway") in ("yes","1","true","-1") or (tags.get("oneway") is None and tags.get("junction")=="roundabout")
+    directional=(forward+backward+(shared or 0)) if forward and backward and not one else (backward if tags.get("oneway")=="-1" else forward) if one else None
+    conflict=bool(lanes and directional and lanes!=directional)
+    count=lanes or (directional if directional and directional<=12 else None)
+    default=DRIVE.get(base,(0,0))
+    visual_lanes=count or (1 if kind.endswith("_link") else max(1,default[1]//2) if one else default[1])
+    lane_basis="osm-lanes-tag" if lanes else "osm-directional-lanes" if count else "illustrative-road-class" if mode=="vehicle" else "none"
     known_width=metres(tags.get("width")) if mode in ("vehicle","path") else None
     if mode=="vehicle":
-        width=known_width or (lanes*(3.25 if base in ("motorway","trunk","primary") else 3.0) if lanes else default[0]*(.6 if kind.endswith("_link") else 1))
-        basis="osm-width-tag" if known_width is not None else "estimated-from-tagged-lanes" if lanes else "illustrative-road-class"
+        width=known_width or (count*(3.25 if base in ("motorway","trunk","primary") else 3.0) if count else default[0]*visual_lanes/max(1,default[1]))
+        basis="osm-width-tag" if known_width is not None else "estimated-from-tagged-lanes" if count else "illustrative-road-class"
     elif mode=="path":
         width=known_width or FOOT[kind];basis="osm-width-tag" if known_width is not None else "illustrative-path-class"
     else:
@@ -63,8 +72,9 @@ def profile(road):
     surface=PAVED.get(tags.get("surface"))
     return {"mode":mode,"width_m":round(width,2),"width_basis":basis,
             "lanes":lanes,"visual_lanes":visual_lanes if mode=="vehicle" else 0,
-            "lane_basis":"osm-lanes-tag" if lanes else "illustrative-road-class" if mode=="vehicle" else "none",
-            "direction":direction,"forward_lanes":integer(tags.get("lanes:forward")),"backward_lanes":integer(tags.get("lanes:backward")),
+            "lane_basis":lane_basis,"effective_lanes":count,"lane_conflict":conflict,
+            "direction":direction,"forward_lanes":forward,"backward_lanes":backward,"shared_lanes":shared,
+            "turn_lanes":{k:tags[k] for k in ("turn:lanes","turn:lanes:forward","turn:lanes:backward") if k in tags},
             "surface":surface or ("asphalt" if mode=="vehicle" else "earth" if kind in ("path","track") else "pavers" if mode=="path" else mode),
             "surface_basis":"osm-surface-tag" if surface else "illustrative-surface",
             "structure":structure,"sidewalks":sidewalks,
@@ -112,7 +122,9 @@ def annotate(data,nodes=None,ways=None):
     data["roadCrossings"]=cross
     return {"status":"road-profile-illustrative-render","records":len(data["r"]),"modes":dict(counts),
             "width_basis":dict(width),"surface_basis":dict(surfaces),"structure":dict(structure),
-            "tagged_lanes":sum(r["road_profile"]["lanes"] is not None for r in data["r"]),
+            "tagged_lanes":sum(r["road_profile"]["effective_lanes"] is not None for r in data["r"]),
+            "directional_conflicts":sum(r["road_profile"]["lane_conflict"] for r in data["r"]),
+            "lane_basis":dict(collections.Counter(r["road_profile"]["lane_basis"] for r in data["r"] if r["road_profile"]["mode"]=="vehicle")),
             "renderable_roads":sum(r["road_profile"]["detail"] for r in data["r"]),
             "mapped_crossings":len(cross),"marked_unique_crossings":sum(c["render"] for c in cross),
             "limitations":["OSM source tags are not independently surveyed dimensions.","Untagged widths, lane layouts, sidewalk widths and surface colors are visual defaults.","No bridge deck height, tunnel geometry or grade separation is inferred.","Marked crossings with unspecified markings use an illustrative paint pattern only."]}

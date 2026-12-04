@@ -15,7 +15,8 @@ TAGS = ("highway", "waterway", "bridge", "tunnel", "layer", "level",
         "width", "lanes", "surface", "sidewalk", "sidewalk:left",
         "sidewalk:right", "oneway", "access", "foot", "bicycle",
         "motor_vehicle", "service", "covered", "ford", "embankment", "junction",
-        "lanes:forward", "lanes:backward", "sidewalk:both",
+        "lanes:forward", "lanes:backward", "lanes:both_ways", "turn:lanes",
+        "turn:lanes:forward", "turn:lanes:backward", "sidewalk:both",
         "sidewalk:left:width", "sidewalk:right:width", "sidewalk:both:width")
 WATER = {"stream", "river", "canal", "ditch"}
 

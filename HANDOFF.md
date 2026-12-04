@@ -11,3 +11,5 @@ Verified by [WORLD staging run 47328604460](https://github.com/yj-yu/world-rpg-t
 Added city_shops.py, public-facing category filters, exact footprint matching, provenance and four offline fixtures. Supports OSM and optional dated SEMAS CSV. No live imagery review or real-data test claimed until staging workflow succeeds.
 
 Added road_profile.py and four offline fixtures: explicit OSM width/lane/sidewalk tags separated from class defaults, exact-node crossing matches, unresolved grade-separated roads. Real dataset and visual tests pending; no measured-width or surveyed-road claim.
+
+Lane update: directional lane count and shared-lane tags, conflict recording, one-way defaults and complete lane review export. Official source acquisition remains open; no fabricated count. Tests pending WORLD staging.
