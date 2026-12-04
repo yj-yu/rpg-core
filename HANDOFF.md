@@ -13,3 +13,5 @@ Added city_shops.py, public-facing category filters, exact footprint matching, p
 Added road_profile.py and four offline fixtures: explicit OSM width/lane/sidewalk tags separated from class defaults, exact-node crossing matches, unresolved grade-separated roads. Real dataset and visual tests pending; no measured-width or surveyed-road claim.
 
 Lane update: directional lane count and shared-lane tags, conflict recording, one-way defaults and complete lane review export. Official source acquisition remains open; no fabricated count. Tests pending WORLD staging.
+
+2026-12-05: Added independent source-sector and grade-crossing survey planner. 11 fixture assertions passed in V8 (Node CLI not run); processed actual preserved Yongam GeoJSON blob e8288e96a0088c48d3d8421efffb83652572ff4a with counts {"crossing":1,"building":677,"waterway":12,"road":1156,"path":127}, 138 sectors, 48 grade-tagged source candidates and 59 directed interior crossing candidates. Source screening only, not current renderer or photo QA. No deployment changes.
